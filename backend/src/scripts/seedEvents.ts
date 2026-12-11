@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { Database } from 'better-sqlite3';
-import { createDatabase } from '../database';
+import { runSeed } from './runSeed';
 
 const sampleEvents = [
   { eventCode:'LIVE-001', name:'City Lights Live', venue:'Riverside Arena', category:'concert', dateTime:'2099-07-18T19:30:00.000Z', ticketPrice:45, seatsAvailable:500 },
@@ -16,6 +16,5 @@ export const seedEvents = (database: Database) => {
 };
 
 if (require.main === module) {
-  const db = createDatabase(process.env.DATABASE_PATH ?? './data/events.db');
-  try { seedEvents(db); } finally { db.close(); }
+  runSeed(seedEvents);
 }
