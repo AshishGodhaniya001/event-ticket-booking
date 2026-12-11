@@ -32,6 +32,15 @@ describe('events API', () => {
     expect(update.body.name).toBe('Summer Festival');
     expect((await request(context.app).delete(`/api/events/${created.body.id}`).set('Authorization',`Bearer ${adminToken}`)).status).toBe(204);
   });
+  it('rejects deleting an event that has bookings with a clear conflict', async () => {
+    const created = await request(context.app).post('/api/events').set('Authorization',`Bearer ${adminToken}`).send(event);
+    const booked = await request(context.app).post(`/api/events/${created.body.id}/book`).set('Authorization',`Bearer ${userToken}`).send({tickets:2});
+    expect(booked.status).toBe(201);
+    const deleted = await request(context.app).delete(`/api/events/${created.body.id}`).set('Authorization',`Bearer ${adminToken}`);
+    expect(deleted.status).toBe(409);
+    expect(deleted.body).toEqual({error:'Event has bookings and cannot be deleted'});
+    expect((await request(context.app).get('/api/events').set('Authorization',`Bearer ${userToken}`)).body).toHaveLength(1);
+  });
   it('rejects duplicate event codes on create and update but permits retaining its own code', async () => {
     const first = await request(context.app).post('/api/events').set('Authorization',`Bearer ${adminToken}`).send(event);
     const duplicate = await request(context.app).post('/api/events').set('Authorization',`Bearer ${adminToken}`).send({...event,name:'Another'});
