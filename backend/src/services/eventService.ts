@@ -7,6 +7,12 @@ const eventSchema = z.object({
   category: z.enum(['concert','conference','sports','theatre']), dateTime: z.string().datetime(),
   ticketPrice: z.number().finite().nonnegative(), seatsAvailable: z.number().int().nonnegative()
 });
+
+const normalizeDateBound = (value: string, endOfDay: boolean) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  return `${value}T${endOfDay ? '23:59:59.999' : '00:00:00.000'}Z`;
+};
+
 export class EventService {
   constructor(private readonly events: EventRepository) {}
   create(input:unknown) { const data=eventSchema.safeParse(input); if(!data.success) throw new AppError(400,'Invalid event details'); return this.events.create(data.data); }
@@ -17,8 +23,8 @@ export class EventService {
     for(const key of ['minPrice','maxPrice'] as const) if(query[key]!==undefined) { const value=Number(query[key]); if(!Number.isFinite(value)||value<0) throw new AppError(400,'Invalid price range'); filters[key]=value; }
     if(filters.from&&Number.isNaN(Date.parse(String(filters.from)))) throw new AppError(400,'Invalid date range');
     if(filters.to&&Number.isNaN(Date.parse(String(filters.to)))) throw new AppError(400,'Invalid date range');
-    if(typeof filters.from==='string' && /^\d{4}-\d{2}-\d{2}$/.test(filters.from)) filters.from=`${filters.from}T00:00:00.000Z`;
-    if(typeof filters.to==='string' && /^\d{4}-\d{2}-\d{2}$/.test(filters.to)) filters.to=`${filters.to}T23:59:59.999Z`;
+    if(typeof filters.from==='string') filters.from=normalizeDateBound(filters.from,false);
+    if(typeof filters.to==='string') filters.to=normalizeDateBound(filters.to,true);
     return this.events.search(filters,new Date().toISOString());
   }
   update(id:number,input:unknown) { const data=eventSchema.safeParse(input); if(!data.success) throw new AppError(400,'Invalid event details'); const updated=this.events.update(id,data.data); if(!updated) throw new AppError(404,'Event not found'); return updated; }
