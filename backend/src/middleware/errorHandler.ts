@@ -7,7 +7,8 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     return;
   }
   if (error?.code === 'SQLITE_CONSTRAINT_UNIQUE') {
-    res.status(409).json({ error: 'Email is already registered' });
+    const message = String(error.message ?? '').includes('event_code') ? 'Event code already exists' : 'Email is already registered';
+    res.status(409).json({ error: message });
     return;
   }
   res.status(500).json({ error: 'Internal server error' });
