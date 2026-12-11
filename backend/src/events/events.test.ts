@@ -45,10 +45,12 @@ describe('events API', () => {
     const first = await request(context.app).post('/api/events').set('Authorization',`Bearer ${adminToken}`).send(event);
     const duplicate = await request(context.app).post('/api/events').set('Authorization',`Bearer ${adminToken}`).send({...event,name:'Another'});
     expect(duplicate.status).toBe(409);
+    expect(duplicate.body).toEqual({error:'Event code already exists'});
     const ownCode = await request(context.app).put(`/api/events/${first.body.id}`).set('Authorization',`Bearer ${adminToken}`).send({...event,name:'Updated'});
     expect(ownCode.status).toBe(200);
     const second = await request(context.app).post('/api/events').set('Authorization',`Bearer ${adminToken}`).send({...event,eventCode:'EVT-002'});
     const conflict = await request(context.app).put(`/api/events/${second.body.id}`).set('Authorization',`Bearer ${adminToken}`).send(event);
     expect(conflict.status).toBe(409);
+    expect(conflict.body).toEqual({error:'Event code already exists'});
   });
 });
