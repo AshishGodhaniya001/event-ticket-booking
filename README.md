@@ -161,9 +161,9 @@ Windows.
 ```text
 PASS src/bookings/bookings.test.ts
 PASS src/events/events.test.ts
+PASS src/scripts/seeds.test.ts
 PASS src/services/services.test.ts
 PASS src/auth/register.test.ts
-PASS src/scripts/seeds.test.ts
 PASS src/auth/login.test.ts
 
 Test Suites: 6 passed, 6 total
@@ -211,9 +211,9 @@ All files              |   95.51 |    66.66 |     100 |   99.54 |
 ```text
 ✓ src/components/EventCard.test.tsx (4 tests)
 ✓ src/components/BookingModal.test.tsx (3 tests)
+✓ src/components/SearchFilters.test.tsx (2 tests)
 ✓ src/pages/MyBookingsPage.test.tsx (3 tests)
 ✓ src/App.test.tsx (5 tests)
-✓ src/components/SearchFilters.test.tsx (2 tests)
 ✓ src/pages/HomePage.test.tsx (3 tests)
 ✓ src/pages/RegisterPage.test.tsx (2 tests)
 ✓ src/pages/LoginPage.test.tsx (4 tests)
