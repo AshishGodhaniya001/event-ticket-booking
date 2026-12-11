@@ -11,9 +11,5 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     res.status(409).json({ error: message });
     return;
   }
-  if (error?.code === 'SQLITE_CONSTRAINT_FOREIGNKEY') {
-    res.status(409).json({ error: 'Event has bookings and cannot be deleted' });
-    return;
-  }
   res.status(500).json({ error: 'Internal server error' });
 };

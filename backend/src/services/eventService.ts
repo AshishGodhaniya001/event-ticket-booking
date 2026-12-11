@@ -28,5 +28,8 @@ export class EventService {
     return this.events.search(filters,new Date().toISOString());
   }
   update(id:number,input:unknown) { const data=eventSchema.safeParse(input); if(!data.success) throw new AppError(400,'Invalid event details'); const updated=this.events.update(id,data.data); if(!updated) throw new AppError(404,'Event not found'); return updated; }
-  delete(id:number) { if(!this.events.delete(id)) throw new AppError(404,'Event not found'); }
+  delete(id:number) {
+    if(this.events.hasBookings(id)) throw new AppError(409,'Event has bookings and cannot be deleted');
+    if(!this.events.delete(id)) throw new AppError(404,'Event not found');
+  }
 }

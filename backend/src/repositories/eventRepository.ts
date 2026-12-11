@@ -18,6 +18,7 @@ export class EventRepository {
     if (filters.maxPrice !== undefined) { clauses.push('ticket_price <= ?'); values.push(Number(filters.maxPrice)); }
     return this.db.prepare(`SELECT ${columns} FROM events WHERE ${clauses.join(' AND ')} ORDER BY date_time`).all(...values) as EventRecord[];
   }
+  hasBookings(id:number) { return Boolean(this.db.prepare('SELECT 1 FROM bookings WHERE event_id=? LIMIT 1').get(id)); }
   update(id:number, event:Omit<EventRecord,'id'>) { this.db.prepare('UPDATE events SET event_code=@eventCode,name=@name,venue=@venue,category=@category,date_time=@dateTime,ticket_price=@ticketPrice,seats_available=@seatsAvailable WHERE id=@id').run({...event,id}); return this.findById(id); }
   delete(id:number) { return this.db.prepare('DELETE FROM events WHERE id=?').run(id).changes > 0; }
 }
