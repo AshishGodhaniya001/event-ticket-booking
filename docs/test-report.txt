@@ -1,0 +1,150 @@
+﻿Eventide - full backend + frontend test report
+Generated: 2026-12-11 06:50:08
+Environment: Windows, Node v20.20.1, npm 10.8.2
+
+Commands:
+  backend:  cd backend;  npx jest --runInBand --coverage
+  frontend: cd frontend; npx vitest run --coverage
+
+============================================================
+BACKEND TESTS AND COVERAGE
+============================================================
+
+PASS src/bookings/bookings.test.ts (8.328 s)
+PASS src/events/events.test.ts
+PASS src/scripts/seeds.test.ts
+PASS src/services/services.test.ts
+PASS src/auth/register.test.ts
+PASS src/auth/login.test.ts
+-----------------------|---------|----------|---------|---------|-------------------
+File                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------------|---------|----------|---------|---------|-------------------
+All files              |   95.51 |    66.66 |     100 |   99.54 |                   
+ src                   |     100 |    57.14 |     100 |     100 |                   
+  app.ts               |     100 |       25 |     100 |     100 | 19                
+  database.ts          |     100 |      100 |     100 |     100 |                   
+  errors.ts            |     100 |      100 |     100 |     100 |                   
+  testUtils.ts         |     100 |      100 |     100 |     100 |                   
+ src/controllers       |     100 |      100 |     100 |     100 |                   
+  authController.ts    |     100 |      100 |     100 |     100 |                   
+  bookingController.ts |     100 |      100 |     100 |     100 |                   
+  eventController.ts   |     100 |      100 |     100 |     100 |                   
+ src/middleware        |   96.87 |       70 |     100 |   95.65 |                   
+  asyncHandler.ts      |     100 |      100 |     100 |     100 |                   
+  authenticate.ts      |     100 |       75 |     100 |     100 | 11                
+  errorHandler.ts      |    90.9 |    66.66 |     100 |      90 | 14                
+ src/repositories      |     100 |    83.33 |     100 |     100 |                   
+  bookingRepository.ts |     100 |      100 |     100 |     100 |                   
+  eventRepository.ts   |     100 |      100 |     100 |     100 |                   
+  userRepository.ts    |     100 |        0 |     100 |     100 | 12                
+ src/routes            |     100 |      100 |     100 |     100 |                   
+  authRoutes.ts        |     100 |      100 |     100 |     100 |                   
+  bookingRoutes.ts     |     100 |      100 |     100 |     100 |                   
+  eventRoutes.ts       |     100 |      100 |     100 |     100 |                   
+ src/services          |   88.07 |       65 |     100 |     100 |                   
+  authService.ts       |    90.9 |    66.66 |     100 |     100 | 13-21,27          
+  bookingService.ts    |   93.02 |       70 |     100 |     100 | 13,21,32          
+  eventService.ts      |   81.81 |     61.9 |     100 |     100 | 12,18,23-25,30,33 
+-----------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 6 passed, 6 total
+Tests:       20 passed, 20 total
+Snapshots:   0 total
+Time:        16.473 s, estimated 23 s
+Ran all test suites.
+
+
+============================================================
+FRONTEND TESTS AND COVERAGE
+============================================================
+
+
+ RUN  v3.2.7 C:/Users/ashish godhaniya/Desktop/event-ticket-booking/frontend
+      Coverage enabled with v8
+
+ ✓ src/components/EventCard.test.tsx (4 tests) 664ms
+   ✓ EventCard book button > enables booking for an upcoming event with seats and opens the modal callback  401ms
+ ✓ src/components/BookingModal.test.tsx (3 tests) 1193ms
+   ✓ BookingModal > updates the total as the ticket count changes  570ms
+   ✓ BookingModal > blocks invalid counts and keeps the confirm button disabled  303ms
+   ✓ BookingModal > books the selected number of tickets and reports the booking  313ms
+ ✓ src/components/SearchFilters.test.tsx (2 tests) 1560ms
+   ✓ SearchFilters > blocks an inverted price range with a clear message  806ms
+   ✓ SearchFilters > passes trimmed filters to the search callback  747ms
+ ✓ src/pages/MyBookingsPage.test.tsx (3 tests) 1183ms
+   ✓ MyBookingsPage cancel visibility > shows Cancel only for confirmed bookings whose event has not started  597ms
+   ✓ MyBookingsPage cancel visibility > asks for confirmation before cancelling and only then calls the API  504ms
+ ✓ src/App.test.tsx (5 tests) 1338ms
+   ✓ App routing and access control > redirects unauthenticated visitors to the login page  534ms
+   ✓ App routing and access control > signs the user out and returns to the login page  390ms
+ ✓ src/pages/HomePage.test.tsx (3 tests) 1755ms
+   ✓ HomePage > renders upcoming events and disables booking for sold out events  746ms
+   ✓ HomePage > sends the search form filters to /api/events/search  862ms
+ ✓ src/pages/RegisterPage.test.tsx (2 tests) 3234ms
+   ✓ RegisterPage > requires an email, an 8 character password and a matching confirmation  1774ms
+   ✓ RegisterPage > registers, signs in and redirects to the dashboard  1454ms
+ ✓ src/pages/LoginPage.test.tsx (4 tests) 3444ms
+   ✓ LoginPage > shows clear validation messages when submitted empty  581ms
+   ✓ LoginPage > rejects a malformed email and a short password  891ms
+   ✓ LoginPage > surfaces the API error message when credentials are rejected  1076ms
+   ✓ LoginPage > signs in and redirects to the dashboard on success  889ms
+ ✓ src/pages/AdminPage.test.tsx (6 tests) 4292ms
+   ✓ AdminPage > lists events and opens the create form  816ms
+   ✓ AdminPage > validates the create form before calling the API  497ms
+   ✓ AdminPage > creates an event with the values from the form  1431ms
+   ✓ AdminPage > updates an event with the values from the edit form  769ms
+   ✓ AdminPage > adds seats through the add seats dialog  477ms
+
+ Test Files  9 passed (9)
+      Tests  32 passed (32)
+   Start at  06:50:34
+   Duration  13.23s (transform 3.73s, setup 11.69s, collect 12.16s, tests 18.66s, environment 33.13s, prepare 5.44s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   89.29 |       83 |    75.6 |   89.29 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  App.tsx          |     100 |      100 |     100 |     100 |                   
+ src/api           |    11.3 |    66.66 |      50 |    11.3 |                   
+  client.ts        |   30.95 |      100 |   66.66 |   30.95 | 23-56             
+  index.ts         |       0 |        0 |       0 |       0 | 1-73              
+ src/auth          |   94.44 |    93.75 |   66.66 |   94.44 |                   
+  AuthContext.tsx  |   94.44 |    93.75 |   66.66 |   94.44 | 33-35             
+ src/components    |   93.24 |    85.82 |   75.75 |   93.24 |                   
+  AuthShell.tsx    |     100 |      100 |     100 |     100 |                   
+  BookingCard.tsx  |     100 |      100 |     100 |     100 |                   
+  BookingModal.tsx |   96.38 |    86.11 |   66.66 |   96.38 | 50-52,173-175     
+  EventCard.tsx    |   98.93 |     92.3 |     100 |   98.93 | 86                
+  Layout.tsx       |   77.03 |    71.42 |      75 |   77.03 | 121-157           
+  ...ctedRoute.tsx |    93.1 |    85.71 |     100 |    93.1 | 36-37             
+  ...chFilters.tsx |   93.62 |    84.44 |   66.66 |   93.62 | ...60,66-68,82-85 
+ ...mponents/admin |   91.98 |     87.5 |   83.33 |   91.98 |                   
+  ...eatsModal.tsx |   85.29 |    73.33 |      75 |   85.29 | ...,92-95,104-109 
+  ...FormModal.tsx |   94.89 |    91.83 |   85.71 |   94.89 | ...16-118,146-151 
+ src/components/ui |   90.99 |    93.67 |   83.33 |   90.99 |                   
+  Badges.tsx       |   70.27 |      100 |   66.66 |   70.27 | 34-46             
+  ...irmDialog.tsx |     100 |     87.5 |      50 |     100 | 40                
+  EmptyState.tsx   |      55 |       75 |     100 |      55 | 15-23             
+  Modal.tsx        |     100 |    94.11 |     100 |     100 | 37                
+  Spinner.tsx      |     100 |      100 |     100 |     100 |                   
+  ...tProvider.tsx |   97.84 |     87.5 |   83.33 |   97.84 | 52,105            
+  icons.tsx        |   87.31 |      100 |   84.61 |   87.31 | ...75-179,183-186 
+ src/lib           |    89.7 |    55.55 |      90 |    89.7 |                   
+  categories.ts    |     100 |       50 |     100 |     100 | 40                
+  errors.ts        |      80 |       50 |     100 |      80 | 6                 
+  event.ts         |   76.47 |    85.71 |      80 |   76.47 | 20-23             
+  format.ts        |      94 |       50 |    87.5 |      94 | 41-43             
+  storage.ts       |   82.85 |    45.45 |     100 |   82.85 | 10-11,24-25,34,43 
+ src/pages         |   92.52 |    79.31 |   60.46 |   92.52 |                   
+  AdminPage.tsx    |   95.42 |    84.21 |   52.94 |   95.42 | ...15,217,360-361 
+  HomePage.tsx     |   86.75 |    75.67 |   28.57 |   86.75 | ...56-258,272-276 
+  LoginPage.tsx    |   99.34 |    91.42 |   83.33 |   99.34 | 155               
+  ...kingsPage.tsx |    92.1 |    76.92 |      60 |    92.1 | ...26-134,177-178 
+  NotFoundPage.tsx |     100 |      100 |     100 |     100 |                   
+  RegisterPage.tsx |   88.88 |    67.56 |   85.71 |   88.88 | ...97,121-124,159 
+-------------------|---------|----------|---------|---------|-------------------
+
+Backend exit code: 0
+Frontend exit code: 0

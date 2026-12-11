@@ -23,7 +23,8 @@ releasing extra seats.
 - **My bookings** — event, tickets, total price, booked date and status. A **Cancel booking** button
   appears only for confirmed bookings whose event has not started, and always asks for confirmation.
 - **Admin console** — admin-only routes and UI for adding, editing and deleting events, plus adding
-  seats to an event.
+  seats to an event. Deleting an event that already has bookings is refused with a clear conflict so
+  bookings and their event data are never silently lost.
 - **App-wide polish** — protected routes, logout, route-aware navigation, loading skeletons, empty
   states, accessible dialogs, toast messages, responsive layouts and focus-visible styling.
 
@@ -159,16 +160,16 @@ Windows.
 
 ```text
 PASS src/bookings/bookings.test.ts
-PASS src/scripts/seeds.test.ts
 PASS src/events/events.test.ts
 PASS src/services/services.test.ts
 PASS src/auth/register.test.ts
+PASS src/scripts/seeds.test.ts
 PASS src/auth/login.test.ts
 
 Test Suites: 6 passed, 6 total
-Tests:       19 passed, 19 total
+Tests:       20 passed, 20 total
 Snapshots:   0 total
-Time:        8.736 s
+Time:        16.473 s
 Ran all test suites.
 ```
 
@@ -176,7 +177,7 @@ Ran all test suites.
 -----------------------|---------|----------|---------|---------|-------------------
 File                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
 -----------------------|---------|----------|---------|---------|-------------------
-All files              |   95.46 |    66.12 |     100 |   99.54 |
+All files              |   95.51 |    66.66 |     100 |   99.54 |
  src                   |     100 |    57.14 |     100 |     100 |
   app.ts               |     100 |       25 |     100 |     100 | 19
   database.ts          |     100 |      100 |     100 |     100 |
@@ -198,10 +199,10 @@ All files              |   95.46 |    66.12 |     100 |   99.54 |
   authRoutes.ts        |     100 |      100 |     100 |     100 |
   bookingRoutes.ts     |     100 |      100 |     100 |     100 |
   eventRoutes.ts       |     100 |      100 |     100 |     100 |
- src/services          |   87.85 |     64.1 |     100 |     100 |
+ src/services          |   88.07 |       65 |     100 |     100 |
   authService.ts       |    90.9 |    66.66 |     100 |     100 | 13-21,27
   bookingService.ts    |   93.02 |       70 |     100 |     100 | 13,21,32
-  eventService.ts      |   80.95 |       60 |     100 |     100 | 12,18,23-25,30-31
+  eventService.ts      |   81.81 |    61.9 |     100 |     100 | 12,18,23-25,30,33
 -----------------------|---------|----------|---------|---------|-------------------
 ```
 
@@ -216,18 +217,18 @@ All files              |   95.46 |    66.12 |     100 |   99.54 |
 ✓ src/pages/HomePage.test.tsx (3 tests)
 ✓ src/pages/RegisterPage.test.tsx (2 tests)
 ✓ src/pages/LoginPage.test.tsx (4 tests)
-✓ src/pages/AdminPage.test.tsx (5 tests)
+✓ src/pages/AdminPage.test.tsx (6 tests)
 
 Test Files  9 passed (9)
-     Tests  31 passed (31)
-  Duration  7.16s
+     Tests  32 passed (32)
+  Duration  13.23s
 ```
 
 ```text
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   88.64 |    81.35 |   74.23 |   88.64 |
+All files          |   89.29 |       83 |    75.6 |   89.29 |
  src               |     100 |      100 |     100 |     100 |
   App.tsx          |     100 |      100 |     100 |     100 |
  src/api           |    11.3 |    66.66 |      50 |    11.3 |
@@ -243,9 +244,9 @@ All files          |   88.64 |    81.35 |   74.23 |   88.64 |
   Layout.tsx       |   77.03 |    71.42 |      75 |   77.03 | 121-157
   ProtectedRoute.tsx | 93.1 |    85.71 |     100 |    93.1 | 36-37
   SearchFilters.tsx | 93.62 |    84.44 |   66.66 |   93.62 | 60,66-68,82-85
- src/components/admin | 88.42 |  77.58 |   83.33 |   88.42 |
+ src/components/admin | 91.98 |     87.5 |   83.33 |   91.98 |
   AddSeatsModal.tsx |  85.29 |    73.33 |      75 |   85.29 | 92-95,104-109
-  EventFormModal.tsx | 89.78 |    79.06 |   85.71 |   89.78 | 18,139,146-151
+  EventFormModal.tsx | 94.89 |    91.83 |   85.71 |   94.89 | 116-118,146-151
  src/components/ui |   90.99 |    93.67 |   83.33 |   90.99 |
   Badges.tsx       |   70.27 |      100 |   66.66 |   70.27 | 34-46
   ConfirmDialog.tsx |     100 |     87.5 |      50 |     100 | 40
@@ -254,14 +255,14 @@ All files          |   88.64 |    81.35 |   74.23 |   88.64 |
   Spinner.tsx      |     100 |      100 |     100 |     100 |
   ToastProvider.tsx |  97.84 |     87.5 |   83.33 |   97.84 | 52,105
   icons.tsx        |   87.31 |      100 |   84.61 |   87.31 | 175-179,183-186
- src/lib           |   84.55 |    54.54 |   84.21 |   84.55 |
+ src/lib           |    89.7 |    55.55 |      90 |    89.7 |
   categories.ts    |     100 |       50 |     100 |     100 | 40
   errors.ts        |      80 |       50 |     100 |      80 | 6
   event.ts         |   76.47 |    85.71 |      80 |   76.47 | 20-23
-  format.ts        |      80 |    45.45 |   71.42 |      80 | 41-43,51-57
+  format.ts        |      94 |       50 |    87.5 |      94 | 41-43
   storage.ts       |   82.85 |    45.45 |     100 |   82.85 | 10-11,24-25,34,43
- src/pages         |   92.52 |    77.77 |   58.13 |   92.52 |
-  AdminPage.tsx    |   95.42 |    77.14 |   47.05 |   95.42 | 15,217,360-361
+ src/pages         |   92.52 |    79.31 |   60.46 |   92.52 |
+  AdminPage.tsx    |   95.42 |    84.21 |   52.94 |   95.42 | 15,217,360-361
   HomePage.tsx     |   86.75 |    75.67 |   28.57 |   86.75 | 56-258,272-276
   LoginPage.tsx    |   99.34 |    91.42 |   83.33 |   99.34 | 155
   MyBookingsPage.tsx | 92.1 |    76.92 |      60 |    92.1 | 26-134,177-178
@@ -269,6 +270,9 @@ All files          |   88.64 |    81.35 |   74.23 |   88.64 |
   RegisterPage.tsx |   88.88 |    67.56 |   85.71 |   88.88 | 97,121-124,159
 -------------------|---------|----------|---------|---------|-------------------
 ```
+
+The complete raw output of both coverage runs is saved in
+[`docs/test-report.txt`](docs/test-report.txt).
 
 ### Test highlights
 
@@ -279,7 +283,8 @@ All files          |   88.64 |    81.35 |   74.23 |   88.64 |
 - **Cancellation rules** — `Cancel booking` is rendered only for confirmed, not-yet-started bookings;
   cancelling requires confirmation before the API is called.
 - **Dashboard and admin flows** — event rendering, search parameters, empty states, event creation,
-  deletion confirmation and adding seats are covered.
+  editing, deletion confirmation, deleting an event that still has bookings (a clear `409` conflict
+  instead of a server error) and adding seats are covered.
 - **Route guards** — unauthenticated visitors are redirected to login; non-admins cannot reach the
   admin console; logout returns to login.
 
