@@ -1,14 +1,15 @@
-﻿
+
 > event-ticket-booking-backend@1.0.0 test:coverage
 > jest --runInBand --coverage
 
 npm : PASS src/bookings/bookings.test.ts
 At line:2 char:1
-+ npm run test:coverage 2>&1 | Tee-Object -FilePath test-report.txt; if ...
++ npm run test:coverage 2>&1 | Tee-Object -FilePath test-report.txt; $t ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (PASS src/bookings/bookings.test.ts:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
+PASS src/services/services.test.ts
 PASS src/scripts/seeds.test.ts
 PASS src/events/events.test.ts
 PASS src/auth/register.test.ts
@@ -16,7 +17,7 @@ PASS src/auth/login.test.ts
 -----------------------|---------|----------|---------|---------|-------------------
 File                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -----------------------|---------|----------|---------|---------|-------------------
-All files              |   95.68 |    64.91 |     100 |   99.53 |                   
+All files              |   95.46 |    66.12 |     100 |   99.54 |                   
  src                   |     100 |    57.14 |     100 |     100 |                   
   app.ts               |     100 |       25 |     100 |     100 | 19                
   database.ts          |     100 |      100 |     100 |     100 |                   
@@ -38,15 +39,14 @@ All files              |   95.68 |    64.91 |     100 |   99.53 |
   authRoutes.ts        |     100 |      100 |     100 |     100 |                   
   bookingRoutes.ts     |     100 |      100 |     100 |     100 |                   
   eventRoutes.ts       |     100 |      100 |     100 |     100 |                   
- src/services          |   87.87 |    61.76 |     100 |     100 |                   
+ src/services          |   87.85 |     64.1 |     100 |     100 |                   
   authService.ts       |    90.9 |    66.66 |     100 |     100 | 13-21,27          
   bookingService.ts    |   93.02 |       70 |     100 |     100 | 13,21,32          
-  eventService.ts      |   79.41 |    53.33 |     100 |     100 | 12,17-23          
+  eventService.ts      |   80.95 |       60 |     100 |     100 | 12,18,23-25,30-31 
 -----------------------|---------|----------|---------|---------|-------------------
 
-Test Suites: 5 passed, 5 total
-Tests:       16 passed, 16 total
+Test Suites: 6 passed, 6 total
+Tests:       19 passed, 19 total
 Snapshots:   0 total
-Time:        6.727 s
+Time:        6.783 s, estimated 9 s
 Ran all test suites.
-
