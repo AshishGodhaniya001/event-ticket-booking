@@ -27,4 +27,3 @@ export const createApp = (database?: Database) => {
   return app;
 };
 
-export const app = createApp();
