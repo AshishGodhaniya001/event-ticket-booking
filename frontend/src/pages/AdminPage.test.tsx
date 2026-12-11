@@ -17,6 +17,7 @@ vi.mock('../api', () => ({
 
 const mockedList = vi.mocked(api.listEvents);
 const mockedCreate = vi.mocked(api.createEvent);
+const mockedUpdate = vi.mocked(api.updateEvent);
 const mockedDelete = vi.mocked(api.deleteEvent);
 const mockedAddSeats = vi.mocked(api.addSeats);
 
@@ -45,10 +46,12 @@ describe('AdminPage', () => {
   beforeEach(() => {
     mockedList.mockReset();
     mockedCreate.mockReset();
+    mockedUpdate.mockReset();
     mockedDelete.mockReset();
     mockedAddSeats.mockReset();
     mockedList.mockResolvedValue([event]);
     mockedCreate.mockResolvedValue({ ...event, id: 2, name: 'New Show' });
+    mockedUpdate.mockResolvedValue({ ...event, name: 'City Lights Encore' });
   });
 
   it('lists events and opens the create form', async () => {
@@ -99,6 +102,24 @@ describe('AdminPage', () => {
         ticketPrice: 50,
         seatsAvailable: 100,
       }),
+    );
+    await waitFor(() => expect(mockedList).toHaveBeenCalledTimes(2));
+  });
+
+  it('updates an event with the values from the edit form', async () => {
+    const user = userEvent.setup();
+    renderAdmin();
+    await screen.findAllByText('City Lights Live');
+
+    await user.click(screen.getByRole('button', { name: 'Edit City Lights Live' }));
+    const dialog = await screen.findByRole('dialog');
+    const name = within(dialog).getByLabelText('Event name');
+    await user.clear(name);
+    await user.type(name, 'City Lights Encore');
+    await user.click(within(dialog).getByRole('button', { name: 'Save changes' }));
+
+    await waitFor(() =>
+      expect(mockedUpdate).toHaveBeenCalledWith(1, expect.objectContaining({ name: 'City Lights Encore' })),
     );
     await waitFor(() => expect(mockedList).toHaveBeenCalledTimes(2));
   });
